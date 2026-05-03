@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chirag Patil — Automation Test Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ──────────────────────────────────────────── */
+  :root {
+    --bg:        #0b0e14;
+    --bg2:       #111520;
+    --bg3:       #181d2c;
+    --border:    #1e2538;
+    --accent:    #00e5ff;
+    --accent2:   #7b5ea7;
+    --accent3:   #39ff8e;
+    --text:      #e2e8f4;
+    --muted:     #6b7a99;
+    --card:      #131826;
+    --mono:      'Space Mono', monospace;
+    --sans:      'DM Sans', sans-serif;
+    --radius:    10px;
+    --glow:      0 0 24px rgba(0,229,255,.18);
+  }
+  [data-theme="light"] {
+    --bg:      #f3f5fa;
+    --bg2:     #ffffff;
+    --bg3:     #eaecf4;
+    --border:  #d0d5e8;
+    --text:    #111827;
+    --muted:   #5a6380;
+    --card:    #ffffff;
+    --glow:    0 4px 24px rgba(0,120,180,.10);
+  }
+
+  /* ── RESET ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background .3s, color .3s;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  ul { list-style: none; }
+
+  /* ── SCROLLBAR ───────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .9rem 5%;
+    background: rgba(11,14,20,.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: background .3s;
+  }
+  [data-theme="light"] nav { background: rgba(243,245,250,.88); }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: .9rem;
+    color: var(--accent);
+    letter-spacing: .05em;
+  }
+  .nav-logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 1.8rem; align-items: center; }
+  .nav-links a {
+    font-size: .82rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    letter-spacing: .06em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: .35rem .75rem;
+    border-radius: 50px;
+    font-size: .75rem;
+    cursor: pointer;
+    font-family: var(--mono);
+    transition: all .2s;
+  }
+  .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+  /* ── SECTION BASE ────────────────────────────────────── */
+  section { padding: 7rem 5%; }
+  .sec-label {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  h2.sec-title {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 600;
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+  h2.sec-title em { font-style: normal; color: var(--accent); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: .35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 350px;
+    background: radial-gradient(ellipse, rgba(0,229,255,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 780px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(0,229,255,.07);
+    border: 1px solid rgba(0,229,255,.2);
+    padding: .35rem .9rem;
+    border-radius: 50px;
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--accent);
+    letter-spacing: .08em;
+    margin-bottom: 1.6rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: .5rem; animation: blink 1.4s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+  .hero-name {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: .6rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-name .accent { color: var(--accent); }
+  .hero-title {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-title .typed-cursor { color: var(--accent); }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .4s ease both; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--accent);
+    color: #0b0e14;
+    padding: .75rem 1.75rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: .9rem;
+    transition: all .25s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,229,255,.32); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: transparent;
+    color: var(--text);
+    padding: .75rem 1.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-size: .9rem;
+    transition: all .25s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap;
+    animation: fadeUp .7s .55s ease both;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 1rem; }
+  .about-text p strong { color: var(--text); }
+  .about-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    box-shadow: var(--glow);
+  }
+  .about-card-title {
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--accent);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .about-pill-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pill {
+    background: rgba(0,229,255,.07);
+    border: 1px solid rgba(0,229,255,.15);
+    color: var(--accent);
+    padding: .25rem .75rem;
+    border-radius: 50px;
+    font-size: .78rem;
+    font-family: var(--mono);
+  }
+  .pill.purple {
+    background: rgba(123,94,167,.1);
+    border-color: rgba(123,94,167,.25);
+    color: #b39ddb;
+  }
+  .pill.green {
+    background: rgba(57,255,142,.07);
+    border-color: rgba(57,255,142,.2);
+    color: var(--accent3);
+  }
+
+  /* ── SKILLS ──────────────────────────────────────────── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-card-icon {
+    font-size: 1.4rem; margin-bottom: .75rem;
+  }
+  .skill-card h3 {
+    font-family: var(--mono);
+    font-size: .8rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .skill-bar-row { margin-bottom: .9rem; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: .8rem; margin-bottom: .35rem; color: var(--text);
+  }
+  .skill-bar-label span { color: var(--muted); font-family: var(--mono); font-size: .72rem; }
+  .skill-bar-track {
+    height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    width: 0;
+    transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── PROJECTS ────────────────────────────────────────── */
+  #projects { background: var(--bg2); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex; flex-direction: column;
+    transition: border-color .25s, transform .3s, box-shadow .3s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    opacity: 0; transition: opacity .25s;
+  }
+  .project-card:hover { border-color: rgba(0,229,255,.3); transform: translateY(-5px); box-shadow: var(--glow); }
+  .project-card:hover::before { opacity: 1; }
+  .project-tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .project-tag {
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .06em;
+    padding: .15rem .6rem; border-radius: 4px;
+    background: rgba(123,94,167,.15); color: #b39ddb;
+    border: 1px solid rgba(123,94,167,.2);
+  }
+  .project-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .5rem; }
+  .project-card p { font-size: .88rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+  .project-meta { font-size: .8rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .project-meta strong { color: var(--accent3); }
+  .project-links { display: flex; gap: .75rem; margin-top: auto; }
+  .proj-btn {
+    flex: 1; text-align: center;
+    padding: .5rem;
+    border-radius: 8px;
+    font-size: .8rem;
+    font-family: var(--mono);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all .2s; cursor: pointer;
+  }
+  .proj-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .proj-btn.primary { background: rgba(0,229,255,.08); border-color: rgba(0,229,255,.2); color: var(--accent); }
+
+  /* ── EXPERIENCE ──────────────────────────────────────── */
+  #experience { background: var(--bg); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 6px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-dot {
+    position: absolute; left: -2rem; top: .35rem;
+    width: 14px; height: 14px;
+    background: var(--bg); border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+  .timeline-dot::after {
+    content: '';
+    position: absolute; inset: 2px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+  .tl-meta {
+    font-family: var(--mono); font-size: .72rem; color: var(--accent);
+    letter-spacing: .08em; margin-bottom: .3rem;
+  }
+  .tl-role { font-size: 1.15rem; font-weight: 600; margin-bottom: .2rem; }
+  .tl-company { font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+  .tl-list { display: flex; flex-direction: column; gap: .6rem; }
+  .tl-list li {
+    display: flex; gap: .75rem; font-size: .9rem; color: var(--muted);
+  }
+  .tl-list li::before {
+    content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: .05rem;
+  }
+  .tl-list li strong { color: var(--text); }
+
+  /* ── TEST ARTIFACTS ──────────────────────────────────── */
+  #artifacts { background: var(--bg2); }
+  .artifacts-tabs { display: flex; gap: .5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: var(--mono); font-size: .78rem; letter-spacing: .06em;
+    padding: .45rem 1rem; border-radius: 8px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); cursor: pointer; transition: all .2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: rgba(0,229,255,.08); border-color: var(--accent); color: var(--accent);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .code-block {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: .8rem;
+    color: #cdd9e5;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+  [data-theme="light"] .code-block { background: #1a1e2e; }
+  .code-block .c-comment { color: #6a737d; }
+  .code-block .c-keyword { color: #f97583; }
+  .code-block .c-string  { color: #9ecbff; }
+  .code-block .c-func    { color: #b392f0; }
+  .code-block .c-var     { color: #79b8ff; }
+  .code-block .c-green   { color: var(--accent3); }
+  .code-block .c-cyan    { color: var(--accent); }
+
+  /* ── EDUCATION & CERTS ───────────────────────────────── */
+  #education { background: var(--bg); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: border-color .25s;
+  }
+  .edu-card:hover { border-color: var(--accent2); }
+  .edu-card-icon { font-size: 1.6rem; margin-bottom: .75rem; }
+  .edu-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .25rem; }
+  .edu-card .sub { font-size: .85rem; color: var(--muted); }
+  .edu-card .score {
+    display: inline-block; margin-top: .75rem;
+    background: rgba(57,255,142,.07);
+    border: 1px solid rgba(57,255,142,.2);
+    color: var(--accent3);
+    padding: .2rem .65rem; border-radius: 50px;
+    font-family: var(--mono); font-size: .75rem;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────── */
+  #contact { background: var(--bg2); text-align: center; }
+  .contact-inner { max-width: 580px; margin: 0 auto; }
+  .contact-inner p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: .75rem 1.4rem;
+    border-radius: 50px;
+    font-size: .9rem;
+    transition: all .2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--muted);
+  }
+  footer span { color: var(--accent); }
+
+  /* ── SCROLL REVEAL ───────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg2); padding: 1rem 5%; border-bottom: 1px solid var(--border); gap: 1rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 540px) {
+    section { padding: 5rem 1.3rem; }
+    .hero-stats { gap: 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">chirag<span>.patil</span><span style="color:var(--accent)">_</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#artifacts">Artifacts</a>
+    <a href="#contact">Contact</a>
+    <button class="theme-btn" id="themeToggle">☀ Light</button>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1 class="hero-name">Chirag <span class="accent">Patil</span></h1>
+    <div class="hero-title" id="typed-title">Automation Test Engineer<span class="typed-cursor">█</span></div>
+    <p class="hero-tagline">
+      Building quality-first systems — from AI validation and browser automation to CI/CD-integrated test suites that catch bugs before users do.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">▶ View Projects</a>
+      <a href="#" class="btn-outline" id="downloadResumeBtn">⬇ Download Resume</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="150">0</span><span class="stat-label">Test Cases Automated</span></div>
+      <div class="stat"><span class="stat-num" data-target="2">0</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat"><span class="stat-num" data-target="3">0</span><span class="stat-label">Major Projects Shipped</span></div>
+      <div class="stat"><span class="stat-num" data-target="99">0</span><span class="stat-label">% Passion for Quality</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────── -->
+<section id="about">
+  <div class="sec-label">01 / About</div>
+  <h2 class="sec-title">The <em>Story</em> Behind the QA</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm an <strong>Associate Software Engineer (QA)</strong> at Tech Mahindra, specialising in Generative AI validation and browser automation. My journey began with manual testing — methodically hunting edge cases, mapping user flows, and documenting every defect.</p>
+      <p>But I quickly realised that <strong>great quality engineering scales with automation</strong>. I transitioned into writing Selenium and Playwright test suites, building reusable frameworks, and integrating them into CI/CD pipelines.</p>
+      <p>Today I lead QA for <strong>Meta's BIZ AI chatbot</strong> — validating complex AI-driven engagements, cross-platform ad-creation flows, and ensuring millions of global advertisers have a seamless experience.</p>
+      <p>My philosophy: <strong>test early, automate repeatables, and make quality everyone's responsibility.</strong></p>
+    </div>
+    <div>
+      <div class="about-card" style="margin-bottom:1rem;">
+        <div class="about-card-title">🔬 Core Expertise</div>
+        <div class="about-pill-row">
+          <span class="pill">AI Validation</span>
+          <span class="pill">End-to-End Testing</span>
+          <span class="pill">Playwright</span>
+          <span class="pill">Selenium</span>
+          <span class="pill">API Testing</span>
+        </div>
+      </div>
+      <div class="about-card" style="margin-bottom:1rem;">
+        <div class="about-card-title">⚙️ Workflow</div>
+        <div class="about-pill-row">
+          <span class="pill purple">Agile / Scrum</span>
+          <span class="pill purple">STLC</span>
+          <span class="pill purple">Release Readiness</span>
+          <span class="pill purple">CI/CD</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-title">🌍 Domain</div>
+        <div class="about-pill-row">
+          <span class="pill green">Meta Ecosystem</span>
+          <span class="pill green">Ad Tech</span>
+          <span class="pill green">GenAI Products</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ─────────────────────────────────────────── -->
+<section id="skills">
+  <div class="sec-label">02 / Skills</div>
+  <h2 class="sec-title">Technical <em>Arsenal</em></h2>
+  <div class="skills-grid reveal">
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <h3>Automation Tools</h3>
+      <div class="skill-bar-row"><div class="skill-bar-label">Selenium WebDriver <span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">Playwright <span>82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">Cypress <span>65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <h3>Languages</h3>
+      <div class="skill-bar-row"><div class="skill-bar-label">Java <span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">TypeScript / JS <span>78%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">Python <span>74%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="74"></div></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🧪</div>
+      <h3>Testing Types</h3>
+      <div class="skill-bar-row"><div class="skill-bar-label">UI / Functional Testing <span>92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">API Testing (Postman) <span>86%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="86"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">Regression / Smoke <span>88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠</div>
+      <h3>Tools & DevOps</h3>
+      <div class="skill-bar-row"><div class="skill-bar-label">Git / GitHub <span>88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">CI/CD Principles <span>70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div></div>
+      <div class="skill-bar-row"><div class="skill-bar-label">Power BI / MySQL <span>68%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="68"></div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECTS ───────────────────────────────────────── -->
+<section id="projects">
+  <div class="sec-label">03 / Projects</div>
+  <h2 class="sec-title">What I've <em>Built & Tested</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-tag-row">
+        <span class="project-tag">Playwright</span>
+        <span class="project-tag">TypeScript</span>
+        <span class="project-tag">AI Testing</span>
+      </div>
+      <h3>Meta BIZ AI – Chatbot Validation</h3>
+      <p>Led end-to-end QA for the BIZ AI chatbot from inception to production. Automated complex business-query flows and validated AI-agent interpretation accuracy within the Meta Business Suite ecosystem.</p>
+      <div class="project-meta">
+        ✅ <strong>Automated:</strong> Multi-turn conversation flows, fallback scenarios, intent recognition<br/>
+        🐛 <strong>Impact:</strong> Reduced manual regression time by ~40% across release cycles
+      </div>
+      <div class="project-links">
+        <span class="proj-btn primary">🔒 Internal Project</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag-row">
+        <span class="project-tag">Postman</span>
+        <span class="project-tag">Newman</span>
+        <span class="project-tag">REST API</span>
+      </div>
+      <h3>REST API Testing Collection</h3>
+      <p>Comprehensive Postman collection for RESTful APIs — covering CRUD operations, auth-token flows, schema validation, and negative-path testing. Integrated with Newman for CI pipeline execution.</p>
+      <div class="project-meta">
+        ✅ <strong>Automated:</strong> 60+ API test scenarios, environment-based configs<br/>
+        🐛 <strong>Solved:</strong> Caught payload schema drift before staging deployment
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/chirag9801" target="_blank" class="proj-btn primary">⬡ GitHub</a>
+        <span class="proj-btn">📬 Collection</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag-row">
+        <span class="project-tag">Playwright</span>
+        <span class="project-tag">JavaScript</span>
+        <span class="project-tag">CI/CD</span>
+      </div>
+      <h3>CTX Ad-Creation – Web & Mobile QA</h3>
+      <p>Managed QA for Click-to-Experience ad-creation workflows — validating Sales, Engagement, and Awareness campaign types. Verified "Click-to-Message" triggers across both web and mobile platforms.</p>
+      <div class="project-meta">
+        ✅ <strong>Automated:</strong> Cross-platform ad-flow validation, WhatsApp/Messenger routing<br/>
+        🐛 <strong>Impact:</strong> Zero P1 regressions during 3 consecutive major releases
+      </div>
+      <div class="project-links">
+        <span class="proj-btn primary">🔒 Internal Project</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag-row">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">OpenCV</span>
+        <span class="project-tag">ML</span>
+      </div>
+      <h3>Driver Fatigue Detection System</h3>
+      <p>ML-powered system that predicts driver drowsiness using facial feature recognition and eye-movement tracking (EAR algorithm). Real-time monitoring with audio alert triggers.</p>
+      <div class="project-meta">
+        ✅ <strong>Tech:</strong> Python, OpenCV, dlib, EAR ratio for blink detection<br/>
+        🐛 <strong>Achieved:</strong> ~92% detection accuracy on benchmark dataset
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/chirag9801" target="_blank" class="proj-btn primary">⬡ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-tag-row">
+        <span class="project-tag">Selenium</span>
+        <span class="project-tag">GitHub Actions</span>
+        <span class="project-tag">CI/CD</span>
+      </div>
+      <h3>CI/CD Integrated Test Suite</h3>
+      <p>Configured GitHub Actions workflow to trigger the full Selenium test suite on every pull request. Includes test reporting via Allure, Slack notifications on failure, and artifact uploads.</p>
+      <div class="project-meta">
+        ✅ <strong>Automated:</strong> PR-triggered regression, scheduled nightly smoke tests<br/>
+        🐛 <strong>Solved:</strong> Eliminated "works on my machine" environment issues
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/chirag9801" target="_blank" class="proj-btn primary">⬡ GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience">
+  <div class="sec-label">04 / Experience</div>
+  <h2 class="sec-title">Where I've <em>Made Impact</em></h2>
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-meta">April 2024 – May 2026</div>
+      <div class="tl-role">Associate Software Engineer (QA)</div>
+      <div class="tl-company">Tech Mahindra · Mumbai, India</div>
+      <ul class="tl-list">
+        <li><strong>Generative AI Validation:</strong> Lead QA for BIZ AI chatbot integration within Meta Business Suite — ensuring accuracy across AI-driven consumer engagements and natural-language business queries.</li>
+        <li><strong>Automation Scale:</strong> Designed and executed comprehensive test plans for web and mobile, building reusable automation scripts that cut manual validation effort by over 40%.</li>
+        <li><strong>Cross-functional Collaboration:</strong> Partnered directly with product managers and engineers to refine acceptance criteria and improve ad-creation usability for global advertisers.</li>
+        <li><strong>Release Readiness:</strong> Established release checklists, risk assessments, and smoke-test suites that supported zero-defect-escape launches across 3 major releases.</li>
+        <li><strong>Innovation:</strong> Prototyped GenAI-driven automation scripts to streamline internal validation workflows and reduce repetitive testing overhead.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEST ARTIFACTS ─────────────────────────────────── -->
+<section id="artifacts">
+  <div class="sec-label">05 / Test Artifacts</div>
+  <h2 class="sec-title">QA <em>Artefacts</em> & Samples</h2>
+  <div class="artifacts-tabs">
+    <button class="tab-btn active" data-tab="testcase">Test Cases</button>
+    <button class="tab-btn" data-tab="bugreport">Bug Report</button>
+    <button class="tab-btn" data-tab="framework">Framework Structure</button>
+    <button class="tab-btn" data-tab="playwright">Playwright Script</button>
+  </div>
+
+  <div class="tab-content active reveal" id="tab-testcase">
+    <div class="code-block">
+<span class="c-comment">/* ── SAMPLE TEST CASE: BIZ AI Chatbot — Business Query Intent ── */</span>
+
+<span class="c-var">Test Case ID    :</span> TC_BIZAI_001
+<span class="c-var">Module          :</span> <span class="c-string">BIZ AI Integration – Meta Business Suite</span>
+<span class="c-var">Priority        :</span> <span class="c-green">P1 – Critical</span>
+<span class="c-var">Type            :</span> Functional | AI Validation
+<span class="c-var">Preconditions   :</span> User logged in, BIZ AI feature enabled, active business account
+
+<span class="c-keyword">STEPS</span>
+  1. Navigate to Meta Business Suite → Inbox → AI Chatbot
+  2. Send query: <span class="c-string">"What are my top performing ads this week?"</span>
+  3. Observe AI response latency (expected: &lt; 3s)
+  4. Verify response contains: ad names, performance metrics, date range
+  5. Follow-up: <span class="c-string">"Break it down by campaign type"</span>
+  6. Verify contextual continuation (chatbot retains session context)
+
+<span class="c-keyword">EXPECTED RESULT</span>
+  ✅ AI responds within SLA window
+  ✅ Data matches Business Manager analytics panel
+  ✅ Follow-up query understood without re-stating context
+
+<span class="c-keyword">ACTUAL RESULT</span>  : <span class="c-green">PASS</span>
+<span class="c-keyword">TEST ENV</span>       : Staging | Chrome 122 | Desktop
+<span class="c-keyword">Executed By</span>    : Chirag Patil
+<span class="c-keyword">Notes</span>          : Regression-safe. Added to nightly automation suite.
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-bugreport">
+    <div class="code-block">
+<span class="c-comment">/* ── SAMPLE BUG REPORT ── */</span>
+
+<span class="c-var">Bug ID          :</span> BUG-2025-0187
+<span class="c-var">Title           :</span> <span class="c-string">CTX Ad – Click-to-WhatsApp trigger fails on iOS Safari 17.3</span>
+<span class="c-var">Reporter        :</span> Chirag Patil
+<span class="c-var">Date            :</span> 2025-03-14
+<span class="c-var">Severity        :</span> <span class="c-keyword">P1 – Blocker</span>
+<span class="c-var">Priority        :</span> High
+<span class="c-var">Status          :</span> <span class="c-cyan">In Fix</span>
+<span class="c-var">Component       :</span> CTX Ad Creation → Click-to-Message Flow
+
+<span class="c-keyword">ENVIRONMENT</span>
+  Device : iPhone 14 Pro
+  OS     : iOS 17.3.1
+  Browser: Safari 17.3
+  Build  : CTX-v4.2.1-staging
+
+<span class="c-keyword">STEPS TO REPRODUCE</span>
+  1. Open a CTX Engagement campaign ad on iOS Safari
+  2. Tap the "Send Message on WhatsApp" CTA button
+  3. Observe behaviour
+
+<span class="c-keyword">EXPECTED</span>
+  WhatsApp app opens with pre-filled business message template
+
+<span class="c-keyword">ACTUAL</span>
+  App does not open; URL scheme fails silently; no error shown to user
+
+<span class="c-keyword">IMPACT</span>
+  <span class="c-keyword">~18% of mobile ad clicks</span> on iOS may not convert → direct revenue impact
+
+<span class="c-keyword">ATTACHMENTS</span>
+  📎 screen-recording-ios-ctxbug.mp4
+  📎 network-log-har.json
+  📎 console-errors.txt
+
+<span class="c-keyword">ROOT CAUSE HYPOTHESIS</span>
+  WKWebView in Safari 17.3 changed deep-link handling; wa:// scheme blocked
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-framework">
+    <div class="code-block">
+<span class="c-comment">/* ── AUTOMATION FRAMEWORK STRUCTURE (Playwright + TypeScript) ── */</span>
+
+<span class="c-green">📁 qa-automation/</span>
+├── <span class="c-cyan">playwright.config.ts</span>         <span class="c-comment">// browser, reporter, base URL config</span>
+├── <span class="c-cyan">package.json</span>
+│
+├── <span class="c-green">📁 tests/</span>
+│   ├── <span class="c-string">e2e/</span>                       <span class="c-comment">// full user journey tests</span>
+│   │   ├── bizai-chatbot.spec.ts
+│   │   ├── ctx-ad-creation.spec.ts
+│   │   └── login-auth.spec.ts
+│   ├── <span class="c-string">smoke/</span>                     <span class="c-comment">// fast pre-release checks</span>
+│   └── <span class="c-string">regression/</span>                <span class="c-comment">// full suite, nightly CI run</span>
+│
+├── <span class="c-green">📁 pages/</span>                      <span class="c-comment">// Page Object Models</span>
+│   ├── BasePage.ts
+│   ├── ChatbotPage.ts
+│   └── AdCreationPage.ts
+│
+├── <span class="c-green">📁 fixtures/</span>                   <span class="c-comment">// reusable test data & setup</span>
+│   ├── test-data.json
+│   └── auth.fixture.ts
+│
+├── <span class="c-green">📁 utils/</span>
+│   ├── helpers.ts
+│   ├── api-client.ts             <span class="c-comment">// Axios wrapper for API calls</span>
+│   └── reporter.ts
+│
+├── <span class="c-green">📁 .github/workflows/</span>
+│   └── test-ci.yml               <span class="c-comment">// GitHub Actions – runs on PR + schedule</span>
+│
+└── <span class="c-green">📁 reports/</span>                    <span class="c-comment">// Allure HTML reports (auto-generated)</span>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-playwright">
+    <div class="code-block">
+<span class="c-comment">// ── Playwright Test: BIZ AI Chatbot – Intent Validation ──────── </span>
+
+<span class="c-keyword">import</span> { <span class="c-var">test, expect</span> } <span class="c-keyword">from</span> <span class="c-string">'@playwright/test'</span>;
+<span class="c-keyword">import</span> { <span class="c-var">ChatbotPage</span> } <span class="c-keyword">from</span> <span class="c-string">'../pages/ChatbotPage'</span>;
+
+<span class="c-func">test.describe</span>(<span class="c-string">'BIZ AI — Chatbot Intent Validation'</span>, () => {
+
+  <span class="c-func">test.beforeEach</span>(<span class="c-keyword">async</span> ({ <span class="c-var">page</span> }) => {
+    <span class="c-keyword">await</span> page.<span class="c-func">goto</span>(<span class="c-string">'/business-suite/inbox'</span>);
+    <span class="c-keyword">await</span> page.<span class="c-func">waitForSelector</span>(<span class="c-string">'[data-testid="biz-ai-trigger"]'</span>);
+  });
+
+  <span class="c-func">test</span>(<span class="c-string">'should respond to ad performance query within SLA'</span>, <span class="c-keyword">async</span> ({ <span class="c-var">page</span> }) => {
+    <span class="c-keyword">const</span> <span class="c-var">chatbot</span> = <span class="c-keyword">new</span> <span class="c-func">ChatbotPage</span>(page);
+    
+    <span class="c-keyword">const</span> <span class="c-var">start</span> = Date.<span class="c-func">now</span>();
+    <span class="c-keyword">await</span> chatbot.<span class="c-func">sendMessage</span>(<span class="c-string">'What are my top performing ads this week?'</span>);
+    <span class="c-keyword">await</span> chatbot.<span class="c-func">waitForResponse</span>();
+    <span class="c-keyword">const</span> <span class="c-var">latency</span> = Date.<span class="c-func">now</span>() - start;
+
+    <span class="c-comment">// Assert latency SLA</span>
+    <span class="c-func">expect</span>(latency).<span class="c-func">toBeLessThan</span>(3000);
+
+    <span class="c-comment">// Assert response contains expected data elements</span>
+    <span class="c-keyword">const</span> <span class="c-var">responseText</span> = <span class="c-keyword">await</span> chatbot.<span class="c-func">getLastResponse</span>();
+    <span class="c-func">expect</span>(responseText).<span class="c-func">toContain</span>(<span class="c-string">'campaign'</span>);
+    <span class="c-func">expect</span>(responseText).<span class="c-func">toMatch</span>(<span class="c-string">/impressions|reach|clicks/i</span>);
+  });
+
+  <span class="c-func">test</span>(<span class="c-string">'should maintain context across follow-up queries'</span>, <span class="c-keyword">async</span> ({ <span class="c-var">page</span> }) => {
+    <span class="c-keyword">const</span> <span class="c-var">chatbot</span> = <span class="c-keyword">new</span> <span class="c-func">ChatbotPage</span>(page);
+
+    <span class="c-keyword">await</span> chatbot.<span class="c-func">sendMessage</span>(<span class="c-string">'Show me this month\'s sales campaigns'</span>);
+    <span class="c-keyword">await</span> chatbot.<span class="c-func">waitForResponse</span>();
+    
+    <span class="c-keyword">await</span> chatbot.<span class="c-func">sendMessage</span>(<span class="c-string">'Break it down by age group'</span>);  <span class="c-comment">// follow-up, no re-context</span>
+    <span class="c-keyword">await</span> chatbot.<span class="c-func">waitForResponse</span>();
+
+    <span class="c-keyword">const</span> <span class="c-var">response</span> = <span class="c-keyword">await</span> chatbot.<span class="c-func">getLastResponse</span>();
+    <span class="c-func">expect</span>(response).<span class="c-func">toMatch</span>(<span class="c-string">/18[-–]24|25[-–]34|35[-–]44/</span>);  <span class="c-comment">// age segments</span>
+  });
+});
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION & CERTS ───────────────────────────────── -->
+<section id="education">
+  <div class="sec-label">06 / Education & Certs</div>
+  <h2 class="sec-title">Learning &amp; <em>Credentials</em></h2>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-card-icon">🎓</div>
+      <h3>B.E. in Computer Engineering</h3>
+      <div class="sub">St. John College of Engineering and Management<br/>Mumbai University</div>
+      <span class="score">CGPA: 8.54 / 10</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-card-icon">🏆</div>
+      <h3>Selenium WebDriver with Java</h3>
+      <div class="sub">Basics to Advanced + Frameworks<br/>Udemy</div>
+      <span class="score">Certified</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-card-icon">🐍</div>
+      <h3>Programming for Everybody – Python</h3>
+      <div class="sub">University of Michigan<br/>Coursera</div>
+      <span class="score">Certified</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-card-icon">🌐</div>
+      <h3>Languages</h3>
+      <div class="sub">
+        English — Professional Proficiency<br/>
+        Hindi — Professional Proficiency<br/>
+        Marathi — Native
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="sec-label">07 / Contact</div>
+  <div class="contact-inner">
+    <h2 class="sec-title">Let's <em>Connect</em></h2>
+    <p>Open to QA Automation, SDET, and quality-engineering roles. I'd love to chat about testing strategy, AI validation, or just geek out about frameworks.</p>
+    <div class="contact-links">
+      <a href="mailto:chiragpatil78315@gmail.com" class="contact-link">✉ chiragpatil78315@gmail.com</a>
+      <a href="https://www.linkedin.com/in/chirag009/" target="_blank" class="contact-link">🔗 LinkedIn</a>
+      <a href="https://github.com/chirag9801" target="_blank" class="contact-link">⬡ GitHub</a>
+      <a href="tel:+919834439209" class="contact-link">📞 +91 98344 39209</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  Designed &amp; built by <span>Chirag Patil</span> · Automation Test Engineer · Mumbai, India
+</footer>
+
+<!-- ── SCRIPTS ────────────────────────────────────────── -->
+<script>
+/* ── Theme Toggle ─────────────────────────────────── */
+const themeToggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+themeToggle.addEventListener('click', () => {
+  const isLight = html.getAttribute('data-theme') === 'light';
+  html.setAttribute('data-theme', isLight ? 'dark' : 'light');
+  themeToggle.textContent = isLight ? '☀ Light' : '🌙 Dark';
+});
+
+/* ── Hamburger ────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ── Scroll Reveal ────────────────────────────────── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── Skill Bar Animation ──────────────────────────── */
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-card').forEach(card => barObserver.observe(card));
+
+/* ── Counter Animation ────────────────────────────── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.target.includes('+') ? '+' : '';
+  let current = 0;
+  const step = Math.ceil(target / 60);
+  const interval = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current + (current === target && target > 10 ? '+' : '');
+    if (current >= target) clearInterval(interval);
+  }, 20);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.stat-num').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) counterObserver.observe(heroStats);
+
+/* ── Tabs ─────────────────────────────────────────── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  });
+});
+
+/* ── Typed cursor blink ───────────────────────────── */
+setInterval(() => {
+  const cursor = document.querySelector('.typed-cursor');
+  if (cursor) cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+}, 500);
+
+/* ── Download Resume (placeholder) ───────────────── */
+document.getElementById('downloadResumeBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  alert('📄 Resume download link — add your hosted PDF URL here!');
+});
+</script>
+</body>
+</html>
